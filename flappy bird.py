@@ -18,6 +18,8 @@ bg = pygame.image.load("lesson 7-flappy bird/images/bg.png")
 
 ground = pygame.image.load("lesson 7-flappy bird/images/ground.png")
 
+restart = pygame.image.load("lesson 7-flappy bird/images/restart.png")
+
 class Bird(pygame.sprite.Sprite):
     def __init__(self,xpos,ypos):
         pygame.sprite.Sprite.__init__(self)
@@ -83,6 +85,19 @@ while True:
     screen.blit(ground,(ground_x,500))
     score_text = font.render("Score:"+str(score),True,"black")
     screen.blit(score_text,(40,20))
+
+    if gameover == True:
+        restart_rect = restart.get_rect(topleft = (300,300))
+        screen.blit(restart,restart_rect)
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            if restart_rect.collidepoint(pygame.mouse.get_pos()):
+                gameover = False
+                score = -1
+                flying = False
+                pipe_group.empty()
+                bird.rect.center = [50,300]
+                bird.velocity = 0
+
     if gameover == False:
         ground_x-=3
         if ground_x < -100:
